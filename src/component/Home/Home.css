@@ -1,0 +1,115 @@
+.swiper {
+    height: max-content;
+    padding: 50px 0;
+    z-index: 1;
+}
+
+.swiper-pagination-bullet {
+    background-color: transparent !important;
+    width: 20px !important;
+    height: 20px !important;
+    border: 2px dashed black; 
+}
+.swiper-pagination-bullet-active {
+    border: 2px dashed black;
+    animation: rotate 2s linear infinite ;
+}
+.swiper-pagination-bullet-active::after {
+    content: "";
+    width: 40%;
+    height: 40%;
+    border-radius: 50%;
+    background-color: black;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50% , -50%) rotate(0deg);
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg) ;
+    }
+}
+
+@media (max-width: 540px) {
+    .swiper-pagination-bullet {
+        width: 15px !important;
+        height: 15px !important;
+        border: 1px dashed var(--light-color); 
+    }
+    .swiper-pagination-bullet-active {
+        border: 1px dashed var(--main-color);
+    }
+    .swiper-pagination-bullet-active::after {
+        width: 25%;
+        height: 25%;
+    }
+}
+
+
+
+.view {
+    padding: 10px 15px;
+    cursor: pointer;
+    background-color: transparent;
+    border: 1px solid #163c7a;
+    font-size: 16px;
+    font-style: italic;
+    font-weight: 600;
+    border-radius: 5px;
+    position: relative;
+    z-index: 2;
+}
+.view::after, .view::before {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: orangered;
+    transition: .5s;
+    z-index: -1;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.view::after {
+    right: -30px;
+}
+.view::before {
+    left: -30px;
+}
+.view:hover {
+    transition: 1s;
+    color: white;
+    border: 1px solid orangered;
+    letter-spacing: 2px;
+}
+.view:hover::after {
+    width: 51%;
+    height: 100%;
+    border-radius: 0;
+    right: 0;
+    top: 0;
+    transform: translateY(0);
+}
+.view:hover::before {
+    width: 51%;
+    height: 100%;
+    border-radius: 0;
+    left: 0;
+    top: 0;
+    transform: translateY(0);
+}
+/* Responsive */
+@media (max-width: 780px){
+    .view {
+        padding: 7px 10px;
+    }
+    section .slider .card > div:last-of-type .addToCart p {
+        font-size: 12px;
+    }
+    section .slider .card > div:last-of-type .addToCart {
+        width: 70%;
+    }
+}
